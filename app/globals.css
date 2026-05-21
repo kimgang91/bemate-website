@@ -145,6 +145,14 @@ h1, h2, h3, h4, h5, h6 {
     -webkit-font-smoothing: subpixel-antialiased;
     text-rendering: geometricPrecision;
   }
+  /* 가로 스크롤 메뉴 스크롤바 숨김 */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* 텍스트 굵기를 약간 끌어올려 윈도우/저DPI 환경에서도 선명하게 */

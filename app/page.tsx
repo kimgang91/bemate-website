@@ -1,17 +1,9 @@
 import Link from "next/link";
 import BuyButton from "@/components/BuyButton";
 
-const MENU = [
-  { label: "브랜드", href: "/brand", desc: "Story" },
-  { label: "제품", href: "/product", desc: "Product" },
-  { label: "후기", href: "/reviews", desc: "Reviews" },
-  { label: "FAQ", href: "/faq", desc: "Help" },
-  { label: "문의", href: "/contact", desc: "Contact" },
-];
-
 export default function HomePage() {
   return (
-    <section className="relative flex h-[calc(100dvh-3.5rem)] w-full overflow-hidden bg-gradient-cream md:h-[calc(100dvh-4rem)]">
+    <section className="relative flex h-[calc(100dvh-5.25rem)] w-full overflow-hidden bg-gradient-cream md:h-[calc(100dvh-4rem)]">
       {/* 배경 장식 */}
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-60" />
       <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-blush-100/40 blur-3xl md:h-96 md:w-96" />
@@ -107,38 +99,6 @@ export default function HomePage() {
             >
               제품 자세히 보기
             </Link>
-          </div>
-
-          {/* 메뉴 빠른 액세스 - 풀스크린 안에서 다른 페이지 유도 */}
-          <div className="mt-4 md:mt-7">
-            <div className="mb-2 flex items-center justify-center gap-2 md:justify-start">
-              <span className="h-px w-6 bg-cocoa-300/40 md:w-8" />
-              <span className="text-[10px] uppercase tracking-[0.25em] text-cocoa-400">
-                더 알아보기
-              </span>
-              <span className="h-px w-6 bg-cocoa-300/40 md:w-8" />
-            </div>
-            <nav className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 md:justify-start md:gap-x-4">
-              {MENU.map((m, idx) => (
-                <span key={m.href} className="flex items-center">
-                  <Link
-                    href={m.href}
-                    className="group inline-flex items-center gap-1 text-[12px] font-semibold text-cocoa-500 transition-colors hover:text-amber-600 md:text-sm"
-                  >
-                    {m.label}
-                    <span
-                      aria-hidden
-                      className="text-amber-500 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
-                    >
-                      →
-                    </span>
-                  </Link>
-                  {idx < MENU.length - 1 && (
-                    <span className="ml-3 text-cocoa-300 md:ml-4">·</span>
-                  )}
-                </span>
-              ))}
-            </nav>
           </div>
         </div>
       </div>

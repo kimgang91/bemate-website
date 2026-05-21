@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type NavItem = {
   label: string;
@@ -28,8 +28,9 @@ const SMART_STORE_URL = "https://smartstore.naver.com/bemate9192";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const mobileNavRef = useRef<HTMLDivElement | null>(null);
+  const activeChipRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 12);
@@ -38,22 +39,38 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  // 활성 메뉴를 가로 스크롤 영역의 가운데로 자연스럽게 이동
+  useEffect(() => {
+    const chip = activeChipRef.current;
+    const wrap = mobileNavRef.current;
+    if (!chip || !wrap) return;
+    const chipRect = chip.getBoundingClientRect();
+    const wrapRect = wrap.getBoundingClientRect();
+    const offset =
+      chip.offsetLeft - wrap.clientWidth / 2 + chipRect.width / 2;
+    wrap.scrollTo({ left: Math.max(0, offset), behavior: "smooth" });
+    // wrapRect는 ref 유지를 위해 참조
+    void wrapRect;
+  }, [pathname]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-cream-50/90 backdrop-blur-md shadow-[0_1px_0_rgba(92,58,33,0.08)]"
-          : "bg-cream-50/60 backdrop-blur-sm"
+          ? "bg-cream-50/95 backdrop-blur-md shadow-[0_1px_0_rgba(92,58,33,0.08)]"
+          : "bg-cream-50/70 backdrop-blur-sm"
       }`}
     >
-      <div className="container-wide flex h-14 items-center justify-between md:h-16">
+      {/* 1단: 로고 + 데스크탑 nav + 구매하기 */}
+      <div className="container-wide flex h-12 items-center justify-between md:h-16">
         <Link
           href="/"
-          className="heading-display text-lg tracking-[0.18em] text-cocoa-500 md:text-xl md:tracking-[0.2em]"
+          className="heading-display text-base tracking-[0.18em] text-cocoa-500 md:text-xl md:tracking-[0.2em]"
         >
           BE:MATE
         </Link>
 
+        {/* 데스크탑 nav — 가로 한 줄 */}
         <nav className="hidden items-center gap-7 md:flex">
           {NAV_ITEMS.map((item) => {
             const active = !item.external && pathname === item.href;
@@ -91,59 +108,35 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          {/* 구매 버튼 - 모든 화면에서 상시 노출 */}
-          <a
-            href={SMART_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full bg-cocoa-500 px-3.5 py-2 text-[11px] font-semibold text-cream-50 shadow-soft transition-all hover:bg-cocoa-400 hover:shadow-glow active:scale-[0.97] md:px-5 md:py-2.5 md:text-xs"
-          >
-            구매하기
-            <span aria-hidden className="hidden sm:inline">
-              →
-            </span>
-          </a>
-
-          {/* 모바일 햄버거 */}
-          <button
-            aria-label="메뉴 열기"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-cocoa-200/40 bg-white/60 backdrop-blur md:hidden"
-          >
-            <span className="flex flex-col gap-1">
-              <span
-                className={`block h-[1.5px] w-4 bg-cocoa-500 transition-transform ${
-                  open ? "translate-y-[5.5px] rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`block h-[1.5px] w-4 bg-cocoa-500 transition-opacity ${
-                  open ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`block h-[1.5px] w-4 bg-cocoa-500 transition-transform ${
-                  open ? "-translate-y-[5.5px] -rotate-45" : ""
-                }`}
-              />
-            </span>
-          </button>
-        </div>
+        {/* 구매 버튼 — 모든 화면에서 상시 노출 */}
+        <a
+          href={SMART_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 rounded-full bg-cocoa-500 px-3.5 py-1.5 text-[11px] font-semibold text-cream-50 shadow-soft transition-all hover:bg-cocoa-400 hover:shadow-glow active:scale-[0.97] md:px-5 md:py-2.5 md:text-xs"
+        >
+          구매하기
+          <span aria-hidden className="hidden sm:inline">
+            →
+          </span>
+        </a>
       </div>
 
-      {/* 모바일 드로어 메뉴 */}
-      <div
-        className={`overflow-hidden bg-cream-50/95 backdrop-blur-md transition-all duration-300 md:hidden ${
-          open ? "max-h-[420px] border-t border-cream-200" : "max-h-0"
-        }`}
+      {/* 2단: 모바일 전용 가로 스크롤 메뉴 — 어느 페이지에서도 상시 노출 */}
+      <nav
+        aria-label="모바일 메인 메뉴"
+        className="border-t border-cream-200/70 md:hidden"
       >
-        <nav className="container-wide flex flex-col py-2">
+        <div
+          ref={mobileNavRef}
+          className="scrollbar-hide flex items-center gap-1.5 overflow-x-auto px-3 py-1.5"
+        >
           {NAV_ITEMS.map((item) => {
             const active = !item.external && pathname === item.href;
-            const rowCls = `flex items-center justify-between border-b border-cream-200 py-3.5 text-sm font-medium ${
-              active ? "text-amber-600" : "text-cocoa-500"
+            const chipCls = `inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors ${
+              active
+                ? "bg-cocoa-500 text-cream-50 shadow-soft"
+                : "bg-white/60 text-cocoa-400 hover:text-cocoa-500"
             }`;
 
             if (item.external) {
@@ -153,11 +146,10 @@ export default function Header() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                  className={rowCls}
+                  className={chipCls}
                 >
-                  <span>{item.label}</span>
-                  <span aria-hidden className="text-cocoa-300">
+                  {item.label}
+                  <span aria-hidden className="text-[10px] opacity-70">
                     ↗
                   </span>
                 </a>
@@ -168,27 +160,15 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setOpen(false)}
-                className={rowCls}
+                ref={active ? activeChipRef : undefined}
+                className={chipCls}
               >
-                <span>{item.label}</span>
-                <span aria-hidden className="text-cocoa-300">
-                  →
-                </span>
+                {item.label}
               </Link>
             );
           })}
-          <a
-            href={SMART_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-            className="btn-primary mt-3 mb-2 w-full"
-          >
-            스마트스토어에서 구매하기
-          </a>
-        </nav>
-      </div>
+        </div>
+      </nav>
     </header>
   );
 }

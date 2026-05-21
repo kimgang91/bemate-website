@@ -67,7 +67,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-cream-50 text-cocoa-500 font-sans antialiased">
         <Header />
-        <main className="pt-14 md:pt-16">{children}</main>
+        <main className="pt-[5.25rem] md:pt-16">{children}</main>
         <Footer />
       </body>
     </html>
