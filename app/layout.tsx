@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "BE:MATE 비메이트 | 알러지자극 ZERO 강아지 샴푸",
     description:
       "우리 아이에게 선물하는 가장 포근한 순간. 독보적인 앰버 바닐라 향의 휴식.",
-    images: ["/images/product-hero.png"],
+    images: ["/images/product-package.png"],
     type: "website",
     locale: "ko_KR",
   },
@@ -67,7 +67,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-cream-50 text-cocoa-500 font-sans antialiased">
         <Header />
-        <main className="pt-16 md:pt-20">{children}</main>
+        <main className="pt-14 md:pt-16">{children}</main>
         <Footer />
       </body>
     </html>

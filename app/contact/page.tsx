@@ -21,32 +21,32 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="bg-gradient-cream py-14 md:py-20">
+      <section className="bg-gradient-cream py-10 md:py-14">
         <div className="container-narrow text-center">
           <p className="text-eyebrow mb-3">Contact</p>
-          <h1 className="heading-display text-[2rem] leading-[1.2] text-balance sm:text-4xl md:text-5xl">
+          <h1 className="heading-display text-[1.75rem] leading-[1.2] text-balance sm:text-4xl md:text-5xl">
             언제든 편하게
             <br />
             <span className="italic text-amber-600">말씀해 주세요.</span>
           </h1>
-          <p className="mt-5 text-[15px] leading-7 text-cocoa-400 md:text-base md:leading-8">
+          <p className="mt-4 text-[14px] leading-7 text-cocoa-400 md:text-base md:leading-8">
             제품·구매·제휴 모든 문의를 환영해요.
           </p>
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
-        <div className="container-narrow grid gap-12 md:grid-cols-5">
+      <section className="py-10 md:py-14">
+        <div className="container-narrow grid gap-8 md:grid-cols-5 md:gap-10">
           {/* 채널 안내 */}
           <aside className="md:col-span-2">
-            <h2 className="heading-display text-2xl text-cocoa-500 md:text-3xl">
+            <h2 className="heading-display text-xl text-cocoa-500 md:text-2xl">
               연락 채널
             </h2>
-            <p className="mt-3 text-sm leading-7 text-cocoa-400">
+            <p className="mt-2 text-[13px] leading-6 text-cocoa-400 md:mt-3 md:text-sm md:leading-7">
               가장 빠르게 답변을 받을 수 있는 채널이에요.
             </p>
 
-            <ul className="mt-8 space-y-4">
+            <ul className="mt-5 space-y-3 md:mt-6">
               <li className="rounded-2xl border border-cream-200 bg-white/70 p-5">
                 <p className="text-xs uppercase tracking-[0.2em] text-amber-500">
                   Instagram
@@ -97,7 +97,7 @@ export default function ContactPage() {
 
           {/* 문의 폼 */}
           <div className="md:col-span-3">
-            <div className="rounded-3xl border border-cream-200 bg-white/70 p-7 md:p-10">
+            <div className="rounded-2xl border border-cream-200 bg-white/70 p-5 md:rounded-3xl md:p-8">
               {submitted ? (
                 <div className="py-12 text-center">
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-amber text-2xl text-cocoa-500 shadow-soft">

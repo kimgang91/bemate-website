@@ -1,7 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { HeartPawIcon } from "./BenefitIcons";
 
 export default function Footer() {
+  const pathname = usePathname();
+  // 메인 풀스크린 랜딩에서는 푸터를 숨김 — 스크롤이 발생하지 않도록
+  if (pathname === "/") return null;
+
   return (
     <footer className="mt-24 bg-cocoa-500 text-cream-100 md:mt-32">
       {/* Give Back 라인 */}

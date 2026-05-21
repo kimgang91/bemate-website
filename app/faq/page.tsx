@@ -99,25 +99,25 @@ function AccordionItem({ q, a }: { q: string; a: string }) {
 export default function FaqPage() {
   return (
     <>
-      <section className="bg-gradient-cream py-14 md:py-20">
+      <section className="bg-gradient-cream py-10 md:py-14">
         <div className="container-narrow text-center">
           <p className="text-eyebrow mb-3">FAQ</p>
-          <h1 className="heading-display text-[2rem] leading-[1.2] text-balance sm:text-4xl md:text-5xl">
+          <h1 className="heading-display text-[1.75rem] leading-[1.2] text-balance sm:text-4xl md:text-5xl">
             가장 많이 묻는
             <br />
             <span className="italic text-amber-600">질문들.</span>
           </h1>
-          <p className="mt-5 text-[15px] leading-7 text-cocoa-400 md:text-base md:leading-8">
+          <p className="mt-4 text-[14px] leading-7 text-cocoa-400 md:text-base md:leading-8">
             처음 사용하시는 분들이 자주 궁금해하시는 내용을 모았어요.
           </p>
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="py-10 md:py-14">
         <div className="container-narrow">
           {FAQ_GROUPS.map((group) => (
-            <div key={group.title} className="mb-14 last:mb-0">
-              <h2 className="heading-display mb-3 text-2xl text-amber-600 md:text-3xl">
+            <div key={group.title} className="mb-10 last:mb-0 md:mb-12">
+              <h2 className="heading-display mb-2 text-xl text-amber-600 md:mb-3 md:text-2xl">
                 {group.title}
               </h2>
               <div>
@@ -130,18 +130,18 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <section className="pb-20 md:pb-32">
+      <section className="pb-14 md:pb-20">
         <div className="container-narrow">
-          <div className="rounded-[2rem] bg-cream-100/60 p-7 text-center sm:p-10 md:rounded-[2.5rem] md:p-16">
-            <h2 className="heading-display text-[1.5rem] leading-[1.3] text-cocoa-500 sm:text-2xl md:text-4xl">
+          <div className="rounded-[1.5rem] bg-cream-100/60 p-7 text-center sm:p-10 md:rounded-[2.5rem] md:p-14">
+            <h2 className="heading-display text-[1.375rem] leading-[1.3] text-cocoa-500 sm:text-2xl md:text-[2rem]">
               찾으시는 답이
               <br />
               <span className="italic text-amber-600">없으셨나요?</span>
             </h2>
-            <p className="mt-3 text-[14px] text-cocoa-400 md:text-base">
+            <p className="mt-3 text-[13px] text-cocoa-400 md:text-sm">
               궁금한 점은 언제든 편하게 문의해 주세요.
             </p>
-            <div className="mt-7 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+            <div className="mt-6 flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
               <Link href="/contact" className="btn-primary w-full sm:w-auto">
                 문의 보내기
                 <span aria-hidden>→</span>
